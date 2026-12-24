@@ -1,0 +1,124 @@
+{
+  "slug": "casa-marola",
+  "nome": "Casa Marola",
+  "chamada": "Brasa, mar e sobremesa",
+  "demonstracao": true,
+  "whatsapp": null,
+  "mesas": 12,
+  "categorias": [
+    {
+      "id": "para-comecar",
+      "nome": "Para começar",
+      "pratos": [
+        {
+          "slug": "tartine-de-salmao",
+          "nome": "Tartine de salmão",
+          "preco": 58,
+          "serve": "2 pessoas",
+          "descricao": "Duas fatias de pão rústico com salmão curado, creme azedo, picles de cebola roxa e ervas. Servida na tábua.",
+          "contem": ["glúten", "leite", "peixe"]
+        },
+        {
+          "slug": "rolo-crocante",
+          "nome": "Rolo crocante de salmão",
+          "preco": 64,
+          "serve": "1 a 2 pessoas",
+          "descricao": "Rolo coberto com salmão, molho picante e farelo crocante, com gengibre em conserva e wasabi.",
+          "contem": ["glúten", "peixe", "soja", "ovo"]
+        },
+        {
+          "slug": "sardinhas-na-brasa",
+          "nome": "Sardinhas na brasa",
+          "preco": 72,
+          "serve": "2 a 3 pessoas",
+          "descricao": "Sardinhas inteiras grelhadas no carvão, folhas verdes, salsinha e limão-siciliano.",
+          "contem": ["peixe"]
+        }
+      ]
+    },
+    {
+      "id": "principais",
+      "nome": "Principais",
+      "pratos": [
+        {
+          "slug": "salmao-com-abobora",
+          "nome": "Salmão com purê de abóbora",
+          "preco": 96,
+          "serve": "1 pessoa",
+          "descricao": "Lombo de salmão grelhado com pele, purê de abóbora, molho de uísque à parte e limão.",
+          "contem": ["peixe", "leite", "álcool"]
+        },
+        {
+          "slug": "bistecca-fiorentina",
+          "nome": "Bistecca fiorentina",
+          "preco": 248,
+          "serve": "2 a 3 pessoas",
+          "descricao": "T-bone alto, selado na brasa e servido malpassado, já fatiado ao redor do osso.",
+          "contem": []
+        },
+        {
+          "slug": "role-de-carne",
+          "nome": "Rolê de carne com nhoque",
+          "preco": 82,
+          "serve": "1 pessoa",
+          "descricao": "Carne enrolada e cozida lentamente, nhoque redondo de batata e molho do próprio assado.",
+          "contem": ["glúten", "ovo"]
+        },
+        {
+          "slug": "burger-da-casa",
+          "nome": "Burger da casa",
+          "preco": 46,
+          "serve": "1 pessoa",
+          "descricao": "Dois discos de carne prensados na chapa, queijo derretido e pão macio tostado.",
+          "contem": ["glúten", "leite"]
+        },
+        {
+          "slug": "pizza-de-embutidos",
+          "nome": "Pizza de embutidos e picles",
+          "preco": 89,
+          "serve": "2 a 3 pessoas",
+          "descricao": "Massa de borda alta, muçarela, embutidos, tomate e picles de pepino.",
+          "contem": ["glúten", "leite"]
+        },
+        {
+          "slug": "quiche-de-legumes",
+          "nome": "Quiche de legumes",
+          "preco": 78,
+          "serve": "2 a 4 pessoas",
+          "descricao": "Quiche inteira de massa amanteigada, recheio cremoso de ovos e legumes verdes.",
+          "contem": ["glúten", "leite", "ovo"]
+        }
+      ]
+    },
+    {
+      "id": "sobremesas",
+      "nome": "Sobremesas",
+      "pratos": [
+        {
+          "slug": "sobremesa-de-chocolate",
+          "nome": "Bolinho de chocolate e cereja",
+          "preco": 34,
+          "serve": "1 pessoa",
+          "descricao": "Bolinho recheado com calda de chocolate, amoras, chantili e uma cereja.",
+          "contem": ["glúten", "leite", "ovo"]
+        },
+        {
+          "slug": "torta-de-morango",
+          "nome": "Torta de chocolate com morango",
+          "preco": 165,
+          "serve": "8 a 10 pessoas",
+          "descricao": "Torta inteira para a mesa: chocolate, farofa de cacau e morangos frescos.",
+          "contem": ["glúten", "leite", "ovo"]
+        },
+        {
+          "slug": "bolo-de-cenoura",
+          "nome": "Bolo de cenoura inteiro",
+          "preco": 120,
+          "serve": "8 a 10 pessoas",
+          "descricao": "Bolo de cenoura em anel com cobertura cremosa e farofa de especiarias.",
+          "contem": ["glúten", "leite", "ovo"]
+        }
+      ]
+    }
+  ]
+}

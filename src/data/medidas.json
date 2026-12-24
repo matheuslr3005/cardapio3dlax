@@ -1,0 +1,74 @@
+{
+  "tartine-de-salmao": {
+    "larguraCm": 33.3,
+    "profundidadeCm": 20.6,
+    "alturaCm": 10.9,
+    "triangulos": 28000
+  },
+  "sardinhas-na-brasa": {
+    "larguraCm": 30.0,
+    "profundidadeCm": 28.6,
+    "alturaCm": 6.2,
+    "triangulos": 27999
+  },
+  "rolo-crocante": {
+    "larguraCm": 31.0,
+    "profundidadeCm": 12.8,
+    "alturaCm": 5.9,
+    "triangulos": 27999
+  },
+  "bistecca-fiorentina": {
+    "larguraCm": 35.9,
+    "profundidadeCm": 36.0,
+    "alturaCm": 8.9,
+    "triangulos": 27999
+  },
+  "salmao-com-abobora": {
+    "larguraCm": 27.0,
+    "profundidadeCm": 27.0,
+    "alturaCm": 6.4,
+    "triangulos": 27999
+  },
+  "role-de-carne": {
+    "larguraCm": 27.0,
+    "profundidadeCm": 27.0,
+    "alturaCm": 5.3,
+    "triangulos": 27998
+  },
+  "quiche-de-legumes": {
+    "larguraCm": 28.0,
+    "profundidadeCm": 28.0,
+    "alturaCm": 5.4,
+    "triangulos": 23360
+  },
+  "burger-da-casa": {
+    "larguraCm": 13.2,
+    "profundidadeCm": 15.0,
+    "alturaCm": 8.6,
+    "triangulos": 27999
+  },
+  "pizza-de-embutidos": {
+    "larguraCm": 34.0,
+    "profundidadeCm": 34.0,
+    "alturaCm": 4.1,
+    "triangulos": 28000
+  },
+  "sobremesa-de-chocolate": {
+    "larguraCm": 16.0,
+    "profundidadeCm": 15.9,
+    "alturaCm": 12.7,
+    "triangulos": 7417
+  },
+  "torta-de-morango": {
+    "larguraCm": 24.4,
+    "profundidadeCm": 24.0,
+    "alturaCm": 7.9,
+    "triangulos": 27054
+  },
+  "bolo-de-cenoura": {
+    "larguraCm": 22.5,
+    "profundidadeCm": 22.5,
+    "alturaCm": 9.6,
+    "triangulos": 13790
+  }
+}

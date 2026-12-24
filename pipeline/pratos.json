@@ -1,0 +1,161 @@
+{
+  "tartine-de-salmao": {
+    "entrada": "tartine-de-salmao.glb",
+    "larguraCm": 33.3,
+    "girarGraus": 90,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-067/b6dd89dadb104bfba43fc399477e5a3c.glb",
+    "credito": {
+      "titulo": "Salmon tartine",
+      "autor": "alban",
+      "url": "https://sketchfab.com/3d-models/salmon-tartine-b6dd89dadb104bfba43fc399477e5a3c",
+      "licenca": "CC BY 4.0"
+    }
+  },
+  "sardinhas-na-brasa": {
+    "entrada": "sardinhas-na-brasa.glb",
+    "larguraCm": 30,
+    "girarGraus": 0,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-036/f7fdd802e0bd464382c65e5aa8889e1f.glb",
+    "credito": {
+      "titulo": "Grilled sardines",
+      "autor": "Emm",
+      "url": "https://sketchfab.com/3d-models/grilled-sardines-f7fdd802e0bd464382c65e5aa8889e1f",
+      "licenca": "CC BY 4.0"
+    }
+  },
+  "rolo-crocante": {
+    "entrada": "rolo-crocante.glb",
+    "larguraCm": 31,
+    "girarGraus": 122.5,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-130/f959f5e9cdef43dfaee21c017a006515.glb",
+    "credito": {
+      "titulo": "Golden roll",
+      "autor": "alban",
+      "url": "https://sketchfab.com/3d-models/golden-roll-f959f5e9cdef43dfaee21c017a006515",
+      "licenca": "CC BY 4.0"
+    }
+  },
+  "bistecca-fiorentina": {
+    "entrada": "bistecca-fiorentina.glb",
+    "larguraCm": 36,
+    "girarGraus": 0,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-137/969285ae788c41cd914387cecf088708.glb",
+    "credito": {
+      "titulo": "Florence Steak - Fiorentina bistecca",
+      "autor": "Shahriar Shahrabi",
+      "url": "https://sketchfab.com/3d-models/florence-steak-fiorentina-bistecca-969285ae788c41cd914387cecf088708",
+      "licenca": "CC BY 4.0"
+    }
+  },
+  "salmao-com-abobora": {
+    "entrada": "salmao-com-abobora.glb",
+    "larguraCm": 27,
+    "girarGraus": 0,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-103/e8bfd53da4974957b0a6f662e6941ea0.glb",
+    "credito": {
+      "titulo": "Salmon with whisky sauce",
+      "autor": "Emm",
+      "url": "https://sketchfab.com/3d-models/salmon-with-whisky-sauce-e8bfd53da4974957b0a6f662e6941ea0",
+      "licenca": "CC BY 4.0"
+    },
+    "recorte": {
+      "centro": [
+        0.512,
+        0.496
+      ],
+      "raio": 0.485
+    },
+    "ilhaMinima": 0.03
+  },
+  "role-de-carne": {
+    "entrada": "role-de-carne.glb",
+    "larguraCm": 27,
+    "girarGraus": 0,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-070/cd476fedd600421791f805593d7c8d01.glb",
+    "credito": {
+      "titulo": "Christmas Polish dish",
+      "autor": "migero",
+      "url": "https://sketchfab.com/3d-models/christmas-polish-dish-cd476fedd600421791f805593d7c8d01",
+      "licenca": "CC BY 4.0"
+    }
+  },
+  "quiche-de-legumes": {
+    "entrada": "quiche-de-legumes.glb",
+    "larguraCm": 28,
+    "girarGraus": 0,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-024/72265e59796a408b898456305da92b3f.glb",
+    "credito": {
+      "titulo": "Quiche Kake",
+      "autor": "Francesco Coldesina",
+      "url": "https://sketchfab.com/3d-models/quiche-kake-72265e59796a408b898456305da92b3f",
+      "licenca": "CC BY 4.0"
+    }
+  },
+  "burger-da-casa": {
+    "entrada": "burger-da-casa.glb",
+    "larguraCm": 15,
+    "girarGraus": 0,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-075/f531c888a2c648e5b10be6a7c6cc67c0.glb",
+    "credito": {
+      "titulo": "02",
+      "autor": "kazi1",
+      "url": "https://sketchfab.com/3d-models/02-f531c888a2c648e5b10be6a7c6cc67c0",
+      "licenca": "CC BY 4.0"
+    }
+  },
+  "pizza-de-embutidos": {
+    "entrada": "pizza-de-embutidos.glb",
+    "larguraCm": 34,
+    "girarGraus": 0,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-061/29832125251a44939fae1a21a3288f88.glb",
+    "credito": {
+      "titulo": "Pizza \"BigBoss\" Pancho",
+      "autor": "ponomarovmax",
+      "url": "https://sketchfab.com/3d-models/pizza-bigboss-pancho-29832125251a44939fae1a21a3288f88",
+      "licenca": "CC BY 4.0"
+    }
+  },
+  "sobremesa-de-chocolate": {
+    "entrada": "sobremesa-de-chocolate.glb",
+    "larguraCm": 16,
+    "girarGraus": 0,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-000/04c00fc6f81441f0acf9a1d092efe830.glb",
+    "credito": {
+      "titulo": "Chocolate Dessert",
+      "autor": "halenpet",
+      "url": "https://sketchfab.com/3d-models/chocolate-dessert-04c00fc6f81441f0acf9a1d092efe830",
+      "licenca": "CC BY 4.0"
+    },
+    "recorte": {
+      "centro": [
+        0.46,
+        0.455
+      ],
+      "raio": 0.465
+    }
+  },
+  "torta-de-morango": {
+    "entrada": "torta-de-morango/strawberry_chocolate_cake.gltf",
+    "larguraCm": 24.4,
+    "girarGraus": 0,
+    "origem": "https://polyhaven.com/a/strawberry_chocolate_cake",
+    "credito": {
+      "titulo": "Strawberry Chocolate Cake",
+      "autor": "Poly Haven",
+      "url": "https://polyhaven.com/a/strawberry_chocolate_cake",
+      "licenca": "CC0"
+    }
+  },
+  "bolo-de-cenoura": {
+    "entrada": "bolo-de-cenoura/carrot_cake.gltf",
+    "larguraCm": 22.5,
+    "girarGraus": 0,
+    "origem": "https://polyhaven.com/a/carrot_cake",
+    "credito": {
+      "titulo": "Carrot Cake",
+      "autor": "Poly Haven",
+      "url": "https://polyhaven.com/a/carrot_cake",
+      "licenca": "CC0"
+    }
+  }
+}

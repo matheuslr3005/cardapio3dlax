@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Louça esmaltada: superfície clara e fria, borda cobalto. O azul é só para ações e cotas. */
+:root {
+  color-scheme: light dark;
+  --mesa: #e3e9ec;
+  --louca: #f6f9fa;
+  --tinta: #0e1a2b;
+  --tinta-suave: #475569;
+  --linha: #c3ced5;
+  --cobalto: #1a3fc4;
+  --sobre-cobalto: #f6f9fa;
+  --sombra: 14 26 43;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mesa: #101a27;
+    --louca: #1a2736;
+    --tinta: #e9eff3;
+    --tinta-suave: #a5b4c3;
+    --linha: #33455a;
+    --cobalto: #9db4ff;
+    --sobre-cobalto: #0e1a2b;
+    --sombra: 0 0 0;
+  }
+}
+
+@theme inline {
+  --color-mesa: var(--mesa);
+  --color-louca: var(--louca);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-linha: var(--linha);
+  --color-cobalto: var(--cobalto);
+  --color-sobre-cobalto: var(--sobre-cobalto);
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --radius-louca: 1.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--mesa);
+  color: var(--tinta);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalto);
+  outline-offset: 3px;
+}
+
+/* No cardápio, 1 cm de prato vale sempre --cm na tela: a lista inteira fica em escala. */
+.em-escala {
+  --cm: calc((100vw - 2.5rem) / 37);
+}
+
+@media (min-width: 40rem) {
+  .em-escala {
+    --cm: 8.4px;
+  }
+}
+
+.prato-sombra {
+  filter: drop-shadow(0 2px 2px rgb(var(--sombra) / 0.28)) drop-shadow(0 12px 14px rgb(var(--sombra) / 0.22));
+}
+
+/* Cota de desenho técnico: |---- 27 cm ----| */
+.cota {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-inline: 1.5px solid var(--cobalto);
+  color: var(--cobalto);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cota::before,
+.cota::after {
+  content: "";
+  height: 1.5px;
+  flex: 1;
+  background: var(--cobalto);
+}
+
+model-viewer {
+  --poster-color: transparent;
+  --progress-bar-color: var(--cobalto);
+  --progress-bar-height: 3px;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .nao-imprimir {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}
