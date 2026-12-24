@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BarraDoPedido } from "@/componentes/barra-do-pedido";
+import { Esgotado } from "@/componentes/esgotado";
 import { Quantidade } from "@/componentes/quantidade";
 import { Topo } from "@/componentes/topo";
 import { VisorDoPrato } from "@/componentes/visor-do-prato";
-import { buscarRestaurante, type CorDaMarca, pratosDe, restaurantes } from "@/lib/cardapio";
+import { type CorDaMarca, pratosDe, precosDe, restaurantes } from "@/lib/cardapio";
 import { arquivos, formatarPreco } from "@/lib/formato";
 import { Onda } from "@/marca/onda";
+import { lerRestaurante } from "@/servidor/cardapio";
 
 export const generateStaticParams = () =>
   restaurantes.flatMap((r) => pratosDe(r).map((p) => ({ restaurante: r.slug, prato: p.slug })));
 
 async function buscar(params: PageProps<"/[restaurante]/[prato]">["params"]) {
   const { restaurante: slugDoRestaurante, prato: slugDoPrato } = await params;
-  const restaurante = buscarRestaurante(slugDoRestaurante);
+  const restaurante = await lerRestaurante(slugDoRestaurante);
   const prato = restaurante && pratosDe(restaurante).find((p) => p.slug === slugDoPrato);
   return restaurante && prato ? { restaurante, prato } : null;
 }
@@ -59,7 +61,7 @@ export default async function PaginaDoPrato({ params }: PageProps<"/[restaurante
               <span className="text-3xl font-bold">{formatarPreco(prato.preco)}</span>
               <span className="block text-tinta-suave">Serve {prato.serve}</span>
             </p>
-            <Quantidade restaurante={restaurante.slug} slug={prato.slug} nome={prato.nome} />
+            {prato.esgotado ? <Esgotado /> : <Quantidade restaurante={restaurante.slug} slug={prato.slug} nome={prato.nome} />}
           </div>
 
           <p className="text-sm leading-relaxed text-tinta-suave">
@@ -70,7 +72,7 @@ export default async function PaginaDoPrato({ params }: PageProps<"/[restaurante
       </main>
       <BarraDoPedido
         restaurante={restaurante.slug}
-        precos={Object.fromEntries(pratosDe(restaurante).map((p) => [p.slug, p.preco]))}
+        precos={precosDe(restaurante)}
       />
     </>
   );

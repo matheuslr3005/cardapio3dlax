@@ -21,6 +21,8 @@ export const NovoPedido = z.object({
     .array(z.object({ slug: z.string().max(80), quantidade: z.number().int().min(1).max(MAXIMO_POR_PRATO) }))
     .min(1)
     .max(40),
+  /** O total que o cliente viu na tela: se um preço mudou nesse meio-tempo, ele confirma antes. */
+  totalCentavos: z.number().int().positive(),
 });
 
 export class PedidoRecusado extends Error {}
@@ -51,7 +53,7 @@ const COLUNAS = "id, numero, mesa, estado, itens, total_centavos";
 const AGUARDANDO_VALIDO = `(estado <> 'aguardando' or criado_em > now() - interval '${HORAS_AGUARDANDO} hours')`;
 
 /** Nome e preço vêm sempre do cardápio, nunca do celular. */
-export async function enviarPedido(consultar: Consultar, restaurante: RestauranteDoCardapio, novo: z.infer<typeof NovoPedido>) {
+function conferirItens(restaurante: RestauranteDoCardapio, novo: z.infer<typeof NovoPedido>) {
   if (novo.mesa > restaurante.mesas) throw new PedidoRecusado("Esta mesa não existe. Confira o número e tente de novo.");
   const cardapio = new Map(pratosDe(restaurante).map((p) => [p.slug, p]));
   const quantidades = new Map<string, number>();
@@ -60,11 +62,27 @@ export async function enviarPedido(consultar: Consultar, restaurante: Restaurant
   let totalCentavos = 0;
   const itens = [...quantidades].map(([slug, quantidade]) => {
     const prato = cardapio.get(slug);
-    if (!prato) throw new PedidoRecusado("Um dos pratos saiu do cardápio. Recarregue a página e monte o pedido de novo.");
+    if (!prato) throw new PedidoRecusado("Um dos pratos saiu do cardápio. Confira o pedido e envie de novo.");
+    if (prato.esgotado) throw new PedidoRecusado(`${prato.nome} acabou de esgotar. Confira o pedido e envie de novo.`);
     const precoCentavos = Math.round(prato.preco * 100);
     totalCentavos += precoCentavos * quantidade;
     return { slug, nome: prato.nome, quantidade, precoCentavos };
   });
+  if (totalCentavos !== novo.totalCentavos) throw new PedidoRecusado("Um preço do cardápio mudou agora. Confira o novo total e envie de novo.");
+  return { itens, totalCentavos };
+}
+
+export async function enviarPedido(consultar: Consultar, restaurante: RestauranteDoCardapio, novo: z.infer<typeof NovoPedido>) {
+  let conferido: ReturnType<typeof conferirItens>;
+  try {
+    conferido = conferirItens(restaurante, novo);
+  } catch (recusa) {
+    // O pedido já pode ter entrado antes de o cardápio mudar, com a resposta perdida no wi-fi.
+    const [existente] = await acompanhar(consultar, restaurante.slug, [novo.id]);
+    if (existente) return existente;
+    throw recusa;
+  }
+  const { itens, totalCentavos } = conferido;
 
   // Um comando só: mesa aberta manda direto para a cozinha (e renova o prazo); fechada, espera o garçom.
   const criados = await consultar(

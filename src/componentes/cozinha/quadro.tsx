@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { chamar, ErroDoServidor } from "@/lib/chamar";
 import type { Comanda, Estado, Painel } from "@/lib/estados";
 import { Logo } from "@/marca/logo";
+import { Instalar } from "../instalar";
 import { CartaoDaComanda } from "./comanda";
 import { ligarSom, somLigado, tocarCampainha } from "./som";
 
@@ -77,6 +78,14 @@ export function QuadroDaCozinha({ restaurante, inicial }: { restaurante: string;
     };
   }, [atualizar]);
 
+  // Ao reabrir o aplicativo, liga o som sozinho se o aparelho deixar; se não, no primeiro toque em qualquer lugar.
+  useEffect(() => {
+    const ligar = () => void ligarSom().then(() => setSom(somLigado()));
+    ligar();
+    document.addEventListener("click", ligar, { once: true });
+    return () => document.removeEventListener("click", ligar);
+  }, []);
+
   const chamando = painel.comandas.filter((c) => c.estado === "aguardando" || c.estado === "novo");
   const quemChama = chamando.map((c) => c.id).join();
   const jaTocou = useRef(new Set<string>());
@@ -122,7 +131,7 @@ export function QuadroDaCozinha({ restaurante, inicial }: { restaurante: string;
           <Logo className="h-12 w-auto" />
           <h1 className="font-letreiro text-3xl">Cozinha</h1>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {som ? (
             <p className="flex items-center gap-2 font-semibold">
               <BellRingingIcon size={22} weight="bold" aria-hidden />
@@ -142,6 +151,7 @@ export function QuadroDaCozinha({ restaurante, inicial }: { restaurante: string;
               Ligar o som
             </button>
           )}
+          <Instalar />
           <button type="button" onClick={sair} className="h-12 px-3 font-semibold underline underline-offset-4">
             Sair
           </button>

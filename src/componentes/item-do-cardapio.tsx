@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { PratoDoCardapio } from "@/lib/cardapio";
 import { arquivos, formatarPreco } from "@/lib/formato";
+import { Esgotado } from "./esgotado";
 import { Quantidade } from "./quantidade";
 
 /** Acima desta largura o prato ocupa a linha toda no celular e o texto vai para baixo. */
@@ -23,7 +24,7 @@ export function ItemDoCardapio({ restaurante, prato, prioridade }: { restaurante
           height={Math.round(profundidadeCm * f)}
           sizes={`(min-width: 40rem) ${Math.round(larguraCm * 8.6)}px, ${Math.round((larguraCm / 37) * 100)}vw`}
           preload={prioridade}
-          className="prato-sombra h-auto w-full transition-transform duration-500 ease-out group-hover:rotate-6"
+          className={`h-auto w-full transition-transform duration-500 ease-out group-hover:rotate-6 ${prato.esgotado ? "opacity-45 grayscale" : "prato-sombra"}`}
         />
       </div>
       <div className="flex min-w-0 flex-1 flex-col sm:w-full sm:flex-none">
@@ -39,7 +40,7 @@ export function ItemDoCardapio({ restaurante, prato, prioridade }: { restaurante
             <span className="block text-sm text-tinta-suave">Serve {prato.serve}</span>
           </p>
           <div className="relative z-10">
-            <Quantidade restaurante={restaurante} slug={prato.slug} nome={prato.nome} />
+            {prato.esgotado ? <Esgotado /> : <Quantidade restaurante={restaurante} slug={prato.slug} nome={prato.nome} />}
           </div>
         </div>
       </div>

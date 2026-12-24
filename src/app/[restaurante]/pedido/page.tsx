@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PedidoDaMesa } from "@/componentes/pedido-da-mesa";
 import { Topo } from "@/componentes/topo";
-import { buscarRestaurante, pratosDe } from "@/lib/cardapio";
+import { pratosDe } from "@/lib/cardapio";
+import { lerRestaurante } from "@/servidor/cardapio";
 
 export const metadata: Metadata = { title: "Pedido da mesa" };
 
 export default async function PaginaDoPedido({ params }: PageProps<"/[restaurante]/pedido">) {
-  const restaurante = buscarRestaurante((await params).restaurante);
+  const restaurante = await lerRestaurante((await params).restaurante);
   if (!restaurante) notFound();
   return (
     <main>

@@ -6,13 +6,14 @@ import { BarraDoPedido } from "@/componentes/barra-do-pedido";
 import { Categorias } from "@/componentes/categorias";
 import { ItemDoCardapio } from "@/componentes/item-do-cardapio";
 import { NumeroDaMesa } from "@/componentes/numero-da-mesa";
-import { buscarRestaurante, pratosDe } from "@/lib/cardapio";
+import { pratosDe, precosDe } from "@/lib/cardapio";
 import { arquivos } from "@/lib/formato";
 import { Logo } from "@/marca/logo";
 import { Onda } from "@/marca/onda";
+import { lerRestaurante } from "@/servidor/cardapio";
 
 export async function generateMetadata({ params }: PageProps<"/[restaurante]">): Promise<Metadata> {
-  const restaurante = buscarRestaurante((await params).restaurante);
+  const restaurante = await lerRestaurante((await params).restaurante);
   if (!restaurante) return {};
   return {
     title: `Cardápio ${restaurante.nome}`,
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[restaurante]">):
 }
 
 export default async function Cardapio({ params }: PageProps<"/[restaurante]">) {
-  const restaurante = buscarRestaurante((await params).restaurante);
+  const restaurante = await lerRestaurante((await params).restaurante);
   if (!restaurante) notFound();
 
   const { categorias } = restaurante;
@@ -92,7 +93,7 @@ export default async function Cardapio({ params }: PageProps<"/[restaurante]">) 
       </footer>
       <BarraDoPedido
         restaurante={restaurante.slug}
-        precos={Object.fromEntries(pratosDe(restaurante).map((p) => [p.slug, p.preco]))}
+        precos={precosDe(restaurante)}
       />
     </>
   );

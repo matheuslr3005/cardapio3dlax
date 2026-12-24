@@ -3,9 +3,10 @@
 import { CookingPotIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import type { PratoDoCardapio } from "@/lib/cardapio";
-import { chamar } from "@/lib/chamar";
+import { chamar, type ErroDoServidor } from "@/lib/chamar";
 import { guardarEnviado, useEnviados } from "@/lib/enviados";
 import type { PedidoEnviado } from "@/lib/estados";
 import { arquivos, formatarPreco } from "@/lib/formato";
@@ -26,15 +27,19 @@ const botaoSecundario =
 export function PedidoDaMesa({ restaurante, whatsapp, mesas, pratos }: Props) {
   const { quantidades, observacao, mesa, anotar, sentar, limpar } = usePedido(restaurante);
   const telaDoGarcom = useRef<HTMLDialogElement>(null);
-  const linhas = pratos.filter((p) => quantidades[p.slug]).map((p) => ({ ...p, quantidade: quantidades[p.slug] }));
-  const total = formatarPreco(totalDe(linhas));
+  const router = useRouter();
+  const escolhidos = pratos.filter((p) => quantidades[p.slug]);
+  const linhas = escolhidos.filter((p) => !p.esgotado).map((p) => ({ ...p, quantidade: quantidades[p.slug] }));
+  const esgotados = escolhidos.filter((p) => p.esgotado).map((p) => p.nome);
+  const valor = totalDe(linhas);
+  const total = formatarPreco(valor);
   const enviados = useEnviados(restaurante);
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const tentativa = useRef({ conteudo: "", id: "" });
 
   const enviar = async () => {
-    const conteudo = { mesa: Number(mesa), observacao, itens: linhas.map(({ slug, quantidade }) => ({ slug, quantidade })) };
+    const conteudo = { mesa: Number(mesa), observacao, itens: linhas.map(({ slug, quantidade }) => ({ slug, quantidade })), totalCentavos: Math.round(valor * 100) };
     // Se a resposta se perder no wi-fi e a pessoa tocar de novo, o mesmo id evita o pedido em dobro.
     const texto = JSON.stringify(conteudo);
     if (tentativa.current.conteudo !== texto) tentativa.current = { conteudo: texto, id: crypto.randomUUID() };
@@ -48,10 +53,18 @@ export function PedidoDaMesa({ restaurante, whatsapp, mesas, pratos }: Props) {
       window.scrollTo({ top: 0 });
     } catch (falha) {
       setErro((falha as Error).message);
+      // O dono mudou um preço ou esgotou um prato: traz o cardápio novo sem perder o pedido.
+      if ((falha as ErroDoServidor).status === 409) router.refresh();
     } finally {
       setEnviando(false);
     }
   };
+
+  const avisoDeEsgotados = esgotados.length > 0 && (
+    <p role="status" className="rounded-louca bg-sol p-4 leading-snug font-semibold text-noite">
+      Acabou e saiu do seu pedido: {new Intl.ListFormat("pt-BR").format(esgotados)}.
+    </p>
+  );
 
   if (linhas.length === 0 && enviados.length > 0) {
     return (
@@ -73,6 +86,7 @@ export function PedidoDaMesa({ restaurante, whatsapp, mesas, pratos }: Props) {
     return (
       <div data-cor="mar" className="flex min-h-[calc(100dvh-4.25rem)] flex-col items-start gap-4 px-5 pt-14 sm:px-10">
         <h1 className="font-letreiro text-4xl leading-tight">Seu pedido está vazio</h1>
+        {avisoDeEsgotados}
         <p className="max-w-[42ch] text-lg leading-snug text-tinta-suave">
           Adicione pratos pelo cardápio. Depois você pode ver todos eles juntos na mesa, no tamanho real.
         </p>
@@ -96,6 +110,7 @@ export function PedidoDaMesa({ restaurante, whatsapp, mesas, pratos }: Props) {
         <h1 id="titulo-pedido" className="font-letreiro text-3xl leading-tight sm:text-4xl">
           {mesa ? `Pedido da mesa ${mesa}` : "Seu pedido"}
         </h1>
+        {avisoDeEsgotados}
         <ul className="flex flex-col gap-5">
           {linhas.map((l) => (
             <li key={l.slug} className="flex items-center gap-4">

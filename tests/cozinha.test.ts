@@ -13,9 +13,10 @@ import {
   NovoPedido,
   PedidoRecusado,
 } from "@/servidor/pedidos";
-import { conferirSenha, criarSessao, sessaoValida } from "@/servidor/sessao";
+import { conferirSenha, criarSessao, embaralhar, sessaoValida } from "@/servidor/sessao";
 
 const casa = restaurantes[0];
+const cheeseburger = 3900;
 const db = new PGlite();
 const consultar: Consultar = async (texto, valores) => (await db.query<Record<string, unknown>>(texto, valores)).rows;
 const novo = (mesa = 7, mais = {}) => ({
@@ -23,6 +24,7 @@ const novo = (mesa = 7, mais = {}) => ({
   mesa,
   observacao: "",
   itens: [{ slug: "cheeseburger", quantidade: 2 }],
+  totalCentavos: 2 * cheeseburger,
   ...mais,
 });
 const enviar = (p = novo()) => enviarPedido(consultar, casa, p);
@@ -72,7 +74,7 @@ describe("pedido até a cozinha", () => {
   it("recusa mesa e prato que não existem e ignora preço vindo do celular", async () => {
     await expect(enviar(novo(casa.mesas + 1))).rejects.toThrow(PedidoRecusado);
     await expect(enviar(novo(1, { itens: [{ slug: "inventado", quantidade: 1 }] }))).rejects.toThrow(PedidoRecusado);
-    const adulterado = NovoPedido.parse(novo(1, { itens: [{ slug: "cheeseburger", quantidade: 1, precoCentavos: 1, nome: "x" }] }));
+    const adulterado = NovoPedido.parse(novo(1, { itens: [{ slug: "cheeseburger", quantidade: 1, precoCentavos: 1, nome: "x" }], totalCentavos: cheeseburger }));
     expect((await enviar(adulterado)).totalCentavos).toBe(3900);
     expect(NovoPedido.safeParse(novo(1, { itens: [{ slug: "cheeseburger", quantidade: 0 }] })).success).toBe(false);
     expect(NovoPedido.safeParse(novo(1, { observacao: "a".repeat(301) })).success).toBe(false);
@@ -100,12 +102,22 @@ describe("pedido até a cozinha", () => {
 
 describe("senha da cozinha", () => {
   const tentar = (tentativa: string, origem = "a") =>
-    conferirSenha(consultar, { restaurante: casa.slug, senha: "certa", tentativa, origem, segredo: "s" });
+    conferirSenha(consultar, { chave: "cozinha:casa", senha: "certa", tentativa, origem, segredo: "s" });
 
   it("bloqueia quem insiste, sem travar os outros", async () => {
     for (let i = 0; i < 8; i++) expect(await tentar("errada")).toBe("errada");
     expect(await tentar("certa")).toBe("bloqueada");
     expect(await tentar("certa", "b")).toBe("certa");
+  });
+
+  it("senha trocada fica embaralhada e continua entrando", async () => {
+    const senha = embaralhar("nova senha");
+    expect(senha).not.toContain("nova");
+    expect(embaralhar("nova senha")).not.toBe(senha);
+    const com = (tentativa: string) => conferirSenha(consultar, { chave: "c", senha, tentativa, origem: "z", segredo: "s" });
+    expect(await com("nova senha")).toBe("certa");
+    expect(await com("outra")).toBe("errada");
+    expect(await com(senha)).toBe("errada"); // vazar o banco não dá a senha
   });
 
   it("não guarda o IP", async () => {
@@ -114,7 +126,7 @@ describe("senha da cozinha", () => {
   });
 
   it("a sessão vence e cai com troca de senha, de restaurante ou adulteração", () => {
-    const sessao = criarSessao("s", "casa", "1", 0);
+    const sessao = criarSessao("s", "casa", "1", 16, 0);
     expect(sessaoValida("s", "casa", "1", sessao, 1000)).toBe(true);
     expect(sessaoValida("s", "casa", "2", sessao, 1000)).toBe(false);
     expect(sessaoValida("s", "outra", "1", sessao, 1000)).toBe(false);

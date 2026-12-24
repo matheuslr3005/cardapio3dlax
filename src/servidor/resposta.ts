@@ -1,7 +1,5 @@
 import "server-only";
 import type { z } from "zod";
-import { buscarRestaurante, type RestauranteDoCardapio } from "@/lib/cardapio";
-import { cozinhaEntrou } from "./cozinha";
 
 const TAMANHO_MAXIMO = 10_000;
 
@@ -20,12 +18,4 @@ export async function lerCorpo<T>(pedido: Request, formato: z.ZodType<T>): Promi
   } catch {
     return null;
   }
-}
-
-/** Toda rota da cozinha passa por aqui antes de tocar no banco. */
-export async function naCozinha(slug: string, fazer: (restaurante: RestauranteDoCardapio) => Promise<Response>) {
-  const restaurante = buscarRestaurante(slug);
-  if (!restaurante) return recusar("Restaurante não encontrado", 404);
-  if (!(await cozinhaEntrou(slug))) return recusar("Entre com a senha da cozinha", 401);
-  return fazer(restaurante);
 }

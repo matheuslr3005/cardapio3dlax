@@ -8,6 +8,7 @@ Cardápio digital em que o cliente aponta o celular para a mesa e vê o prato **
 | `/casa-marola/<prato>` | Prato em 3D, comparação com talheres, lata ou cartão, e projeção na mesa |
 | `/casa-marola/pedido` | Envio do pedido para a cozinha, acompanhamento e projeção de todos os pratos juntos na mesa |
 | `/casa-marola/cozinha` | Tela da cozinha, com senha: libera mesas e leva cada pedido de novo a entregue |
+| `/casa-marola/gestao` | Área do dono, com senha própria: vendas do dia, preços, pratos esgotados, mesas e senhas |
 | `/casa-marola/qr` | Cartões com QR code de cada mesa, prontos para imprimir |
 | `/casa-marola/creditos` | Autores dos modelos 3D de demonstração (exigência da licença CC BY) |
 
@@ -35,12 +36,21 @@ O cliente não vê medidas em centímetros. Elas continuam em `src/data/medidas.
 2. O primeiro pedido de uma mesa espera alguém tocar em **Liberar mesa**. Depois, os pedidos dela vão direto para a cozinha por 5 horas (cada pedido renova o prazo) ou até alguém fechar a mesa.
 3. A cozinha avança: novo, preparando, pronto, entregue. O cliente acompanha no celular.
 
+A cozinha e a gestão podem ser instaladas como aplicativo (Chrome, Edge ou Safari) e têm ícone próprio. A cozinha fica conectada por um ano; a gestão, por 30 dias. Trocar a senha derruba todos os aparelhos.
+
+O que o dono muda fica no banco, por cima do JSON do restaurante (`src/servidor/gestao.ts`): depois de um ajuste no painel, editar o mesmo campo no JSON não tem efeito. As páginas do cardápio são estáticas e se refazem a cada mudança.
+
+O pedido leva o total que o cliente viu. Se um preço mudou ou um prato esgotou nesse meio-tempo, ele confere antes de enviar de novo.
+
+No plano gratuito, o Neon dá cerca de 400 horas de banco ligado por mês, e a tela da cozinha aberta mantém o banco ligado. Passou disso, os pedidos param até o mês virar: restaurante de verdade precisa do plano pago.
+
 As telas consultam o servidor a cada poucos segundos. Regras em `src/servidor/pedidos.ts`, tabelas em `banco/esquema.sql`.
 
 | Variável | Para quê |
 | --- | --- |
 | `DATABASE_URL` | Postgres (Neon, criado pela Vercel) |
-| `SENHA_CASA_MAROLA` | Senha da cozinha. Cada restaurante tem a sua: `SENHA_` + slug em maiúsculas |
+| `SENHA_CASA_MAROLA` | Senha inicial da cozinha. Cada restaurante tem a sua: `SENHA_` + slug em maiúsculas. Vale até ser trocada na gestão |
+| `SENHA_GESTAO_CASA_MAROLA` | Senha inicial do dono: `SENHA_GESTAO_` + slug |
 | `SEGREDO_DA_SESSAO` | Assina a sessão da cozinha. Trocar derruba todas as telas abertas |
 
 Para rodar no computador, traga as variáveis e crie as tabelas:
@@ -53,7 +63,7 @@ vercel env pull .env.local
 npm run banco
 ```
 
-O banco é o mesmo em produção e desenvolvimento: pedidos de teste aparecem na cozinha de verdade.
+O banco é o mesmo em produção e desenvolvimento, e o `npm run build` também lê dele: pedidos de teste aparecem na cozinha de verdade. Para testar à vontade, aponte `DATABASE_URL` para outro banco.
 
 ## Publicar
 

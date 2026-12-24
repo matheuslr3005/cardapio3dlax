@@ -35,3 +35,25 @@ create table if not exists tentativas_de_senha (
 );
 
 create index if not exists tentativas_recentes on tentativas_de_senha (restaurante, em);
+
+-- busca das vendas de um dia
+create index if not exists pedidos_por_dia on pedidos (restaurante, criado_em);
+
+-- o que o dono mudou na gestão; nulo = vale o que está no JSON do restaurante
+create table if not exists ajustes_de_pratos (
+  restaurante text not null,
+  prato text not null,
+  nome text,
+  descricao text,
+  preco_centavos int check (preco_centavos > 0),
+  esgotado boolean not null default false,
+  primary key (restaurante, prato)
+);
+
+create table if not exists configuracoes (
+  restaurante text primary key,
+  mesas int check (mesas > 0),
+  -- embaralhadas com scrypt; nulo = vale a senha inicial, das variáveis de ambiente
+  senha_da_cozinha text,
+  senha_da_gestao text
+);

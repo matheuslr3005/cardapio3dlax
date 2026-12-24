@@ -15,7 +15,7 @@ export const podeMudar = (de: Estado, para: Estado) => MUDANCAS[de].includes(par
 
 export const encerrado = (estado: Estado) => estado === "entregue" || estado === "cancelado";
 
-export type ItemPedido = { slug: string; nome: string; quantidade: number };
+export type ItemPedido = { slug: string; nome: string; quantidade: number; precoCentavos: number };
 
 /** O que o cliente vê do próprio pedido */
 export type PedidoEnviado = { id: string; numero: number; mesa: number; estado: Estado; itens: ItemPedido[]; totalCentavos: number };
