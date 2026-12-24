@@ -41,6 +41,12 @@
     "alturaCm": 5.4,
     "triangulos": 23360
   },
+  "cheeseburger": {
+    "larguraCm": 11.9,
+    "profundidadeCm": 12.0,
+    "alturaCm": 6.9,
+    "triangulos": 27999
+  },
   "burger-da-casa": {
     "larguraCm": 13.2,
     "profundidadeCm": 15.0,

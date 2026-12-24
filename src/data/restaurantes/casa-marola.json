@@ -55,6 +55,17 @@
       "cor": "mar",
       "pratos": [
         {
+          "slug": "cheeseburger",
+          "nome": "Cheeseburger",
+          "preco": 39,
+          "serve": "1 pessoa",
+          "descricao": "Duas carnes na brasa, cheddar derretido, um toque de alface e pão macio.",
+          "contem": [
+            "glúten",
+            "leite"
+          ]
+        },
+        {
           "slug": "salmao-com-abobora",
           "nome": "Salmão com purê de abóbora",
           "preco": 96,

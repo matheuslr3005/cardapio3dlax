@@ -91,6 +91,18 @@
       "licenca": "CC BY 4.0"
     }
   },
+  "cheeseburger": {
+    "entrada": "cheeseburger.glb",
+    "larguraCm": 12,
+    "girarGraus": -45,
+    "origem": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-135/ec1b8dc0b1d545a0a1eb2abe5faaca3d.glb",
+    "credito": {
+      "titulo": "Billsburger 7 2",
+      "autor": "kraigfujii",
+      "url": "https://sketchfab.com/3d-models/billsburger-7-2-ec1b8dc0b1d545a0a1eb2abe5faaca3d",
+      "licenca": "CC BY 4.0"
+    }
+  },
   "burger-da-casa": {
     "entrada": "burger-da-casa.glb",
     "larguraCm": 15,
