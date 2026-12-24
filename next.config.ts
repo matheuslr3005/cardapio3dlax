@@ -1,8 +1,19 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  // three e model-viewer precisam compartilhar uma única cópia do three
-  transpilePackages: ["@google/model-viewer"],
+/**
+ * No GitHub Pages o site é estático e mora em um subcaminho (/nome-do-repositorio).
+ * O workflow de publicação define SITE_ESTATICO e NEXT_PUBLIC_CAMINHO_BASE; fora dele, nada muda.
+ */
+const estatico = process.env.SITE_ESTATICO === "1";
+
+const paraSiteEstatico: NextConfig = {
+  output: "export",
+  basePath: process.env.NEXT_PUBLIC_CAMINHO_BASE,
+  trailingSlash: true,
+  images: { unoptimized: true },
+};
+
+const paraServidor: NextConfig = {
   async headers() {
     return [
       {
@@ -16,6 +27,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+};
+
+const nextConfig: NextConfig = {
+  ...(estatico ? paraSiteEstatico : paraServidor),
+  // three e model-viewer precisam compartilhar uma única cópia do three
+  transpilePackages: ["@google/model-viewer"],
   turbopack: {
     rules: {
       "*.css": {

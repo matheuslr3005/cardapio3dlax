@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Medida } from "@/lib/cardapio";
-import { arquivos } from "@/lib/formato";
+import { arquivoDeReferencia, arquivos } from "@/lib/formato";
 import { AcaoAR } from "./acao-ar";
 import { useAR } from "./use-ar";
 
@@ -51,7 +51,7 @@ export function VisorDoPrato({ slug, nome, medida }: Props) {
         <img slot="poster" src={capa} alt="" className="prato-sombra mx-auto h-full w-[82%] object-contain" />
         {/* esconde o botão padrão: o nosso fica embaixo, ao alcance do polegar */}
         <span slot="ar-button" />
-        {referencia && <extra-model src={`/referencias/${referencia.id}.glb`} offset={`${afastamento} 0 0`} background />}
+        {referencia && <extra-model src={arquivoDeReferencia(referencia.id)} offset={`${afastamento} 0 0`} background />}
       </model-viewer>
 
       <AcaoAR

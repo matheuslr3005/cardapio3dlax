@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/schibsted-grotesk";
 import "./globals.css";
 
-const base = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const endereco = process.env.ENDERECO_DO_SITE ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(base ? `https://${base}` : "http://localhost:3000"),
+  metadataBase: new URL(endereco),
   title: "Cardápio em realidade aumentada",
   description: "Veja cada prato no tamanho real, na sua mesa, antes de pedir.",
 };

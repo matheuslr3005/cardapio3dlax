@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { CAMINHO_BASE } from "@/lib/formato";
 import { QrCode } from "./qr-code";
 
 const semAssinatura = () => () => {};
@@ -37,7 +38,7 @@ export function CartoesDeMesa({ slug, nome, mesas }: { slug: string; nome: strin
               className="flex break-inside-avoid flex-col items-center gap-3 rounded-louca bg-white p-5 text-center text-[#0e1a2b] ring-3 ring-[#1a3fc4] ring-inset"
             >
               <p className="text-lg leading-tight font-bold">{nome}</p>
-              <QrCode endereco={`${origem}/${slug}?mesa=${mesa}`} className="w-full max-w-44" />
+              <QrCode endereco={`${origem}${CAMINHO_BASE}/${slug}/?mesa=${mesa}`} className="w-full max-w-44" />
               <p className="leading-snug">Veja os pratos no tamanho real, aqui na mesa</p>
               <p className="text-2xl font-bold text-[#1a3fc4]">Mesa {mesa}</p>
             </li>

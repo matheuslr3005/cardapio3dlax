@@ -19,6 +19,12 @@ npm run dev
 
 A realidade aumentada só abre em **https** e em um **celular**: iPhone pelo Safari (AR Quick Look), Android pelo Chrome (WebXR ou Scene Viewer). No computador, a página do prato mostra um QR code para continuar no celular.
 
+## Publicar
+
+Cada push na `main` ou no branch de desenvolvimento publica o site no GitHub Pages (`.github/workflows/publicar.yml`). Na primeira vez, ative em **Settings > Pages > Source: GitHub Actions**.
+
+Em um servidor comum, use `npm run build` e `npm start`, com `ENDERECO_DO_SITE` apontando para o endereço público.
+
 ## Colocar um prato novo
 
 1. **Escaneie** o prato com um aplicativo de fotogrametria (Polycam, RealityScan, Scaniverse) e exporte em GLB, OBJ ou USDZ. *Gaussian splats* não servem: o AR do iPhone e do Android só aceita malha.
