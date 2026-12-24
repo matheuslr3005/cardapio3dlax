@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { MAXIMO_POR_PRATO } from "./limites";
 
 export type Quantidades = Record<string, number>;
 type Estado = { quantidades: Quantidades; observacao: string; mesa: string | null };
 
 export const VAZIO: Estado = { quantidades: {}, observacao: "", mesa: null };
-export const MAXIMO_POR_PRATO = 20;
 
 const ouvintes = new Set<() => void>();
 const memoria = new Map<string, Estado>();

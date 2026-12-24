@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="robots" content="noindex" />
+  <title>Cardápio Casa Marola</title>
+  <!-- O cardápio saiu do GitHub Pages. QR codes já impressos continuam levando à mesma mesa e ao mesmo prato. -->
+  <script>
+    const caminho = location.pathname.replace(/^\/cardapio3dlax/, "").replace(/\/$/, "");
+    location.replace("https://cardapio3dlax.vercel.app" + (caminho || "/") + location.search + location.hash);
+  </script>
+  <p>O cardápio mudou de endereço: <a href="https://cardapio3dlax.vercel.app/casa-marola">abrir o cardápio</a></p>
+</html>

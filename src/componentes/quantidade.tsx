@@ -1,7 +1,8 @@
 "use client";
 
 import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
-import { MAXIMO_POR_PRATO, usePedido } from "@/lib/pedido";
+import { MAXIMO_POR_PRATO } from "@/lib/limites";
+import { usePedido } from "@/lib/pedido";
 
 const botao = "grid size-11 place-items-center rounded-full transition active:scale-95 disabled:opacity-40";
 

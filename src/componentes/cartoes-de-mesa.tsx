@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CAMINHO_BASE } from "@/lib/formato";
 import { Logo } from "@/marca/logo";
 import { QrCode } from "./qr-code";
 
@@ -39,7 +38,7 @@ export function CartoesDeMesa({ slug, mesas }: { slug: string; mesas: number }) 
               className="flex break-inside-avoid flex-col items-center gap-3 overflow-hidden rounded-louca bg-mar p-5 text-center text-espuma [print-color-adjust:exact]"
             >
               <Logo className="w-4/5" />
-              <QrCode endereco={`${origem}${CAMINHO_BASE}/${slug}/?mesa=${mesa}`} className="w-full max-w-44 rounded-2xl" />
+              <QrCode endereco={`${origem}/${slug}?mesa=${mesa}`} className="w-full max-w-44 rounded-2xl" />
               <p className="leading-snug">Aponte a câmera e veja os pratos aqui na mesa</p>
               <p className="rounded-full bg-sol px-5 py-1 text-xl font-bold text-noite">Mesa {mesa}</p>
             </li>

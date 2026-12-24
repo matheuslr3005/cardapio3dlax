@@ -6,7 +6,8 @@ Cardápio digital em que o cliente aponta o celular para a mesa e vê o prato **
 | --- | --- |
 | `/casa-marola?mesa=7` | Cardápio. As fotos ficam em escala entre si |
 | `/casa-marola/<prato>` | Prato em 3D, comparação com talheres, lata ou cartão, e projeção na mesa |
-| `/casa-marola/pedido` | Pedido e projeção de todos os pratos juntos na mesa |
+| `/casa-marola/pedido` | Envio do pedido para a cozinha, acompanhamento e projeção de todos os pratos juntos na mesa |
+| `/casa-marola/cozinha` | Tela da cozinha, com senha: libera mesas e leva cada pedido de novo a entregue |
 | `/casa-marola/qr` | Cartões com QR code de cada mesa, prontos para imprimir |
 | `/casa-marola/creditos` | Autores dos modelos 3D de demonstração (exigência da licença CC BY) |
 
@@ -28,11 +29,35 @@ A realidade aumentada só abre em **https** e em um **celular**: iPhone pelo Saf
 
 O cliente não vê medidas em centímetros. Elas continuam em `src/data/medidas.json` porque é delas que saem a escala das fotos e a do AR.
 
+## Pedidos e cozinha
+
+1. O cliente envia o pedido. Nome e preço vêm do cardápio no servidor, nunca do celular.
+2. O primeiro pedido de uma mesa espera alguém tocar em **Liberar mesa**. Depois, os pedidos dela vão direto para a cozinha por 5 horas (cada pedido renova o prazo) ou até alguém fechar a mesa.
+3. A cozinha avança: novo, preparando, pronto, entregue. O cliente acompanha no celular.
+
+As telas consultam o servidor a cada poucos segundos. Regras em `src/servidor/pedidos.ts`, tabelas em `banco/esquema.sql`.
+
+| Variável | Para quê |
+| --- | --- |
+| `DATABASE_URL` | Postgres (Neon, criado pela Vercel) |
+| `SENHA_CASA_MAROLA` | Senha da cozinha. Cada restaurante tem a sua: `SENHA_` + slug em maiúsculas |
+| `SEGREDO_DA_SESSAO` | Assina a sessão da cozinha. Trocar derruba todas as telas abertas |
+
+Para rodar no computador, traga as variáveis e crie as tabelas:
+
+```bash
+vercel env pull .env.local
+```
+
+```bash
+npm run banco
+```
+
+O banco é o mesmo em produção e desenvolvimento: pedidos de teste aparecem na cozinha de verdade.
+
 ## Publicar
 
-Cada push na `main` ou no branch de desenvolvimento publica o site no GitHub Pages (`.github/workflows/publicar.yml`). Na primeira vez, ative em **Settings > Pages > Source: GitHub Actions**.
-
-Em um servidor comum, use `npm run build` e `npm start`, com `ENDERECO_DO_SITE` apontando para o endereço público.
+A Vercel publica a cada push. O GitHub Actions roda os testes e mantém no GitHub Pages só um redirecionamento do endereço antigo (`redirecionar/`).
 
 ## Colocar um prato novo
 

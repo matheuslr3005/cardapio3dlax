@@ -1,19 +1,6 @@
 import type { NextConfig } from "next";
 
-/**
- * No GitHub Pages o site é estático e mora em um subcaminho (/nome-do-repositorio).
- * O workflow de publicação define SITE_ESTATICO e NEXT_PUBLIC_CAMINHO_BASE; fora dele, nada muda.
- */
-const estatico = process.env.SITE_ESTATICO === "1";
-
-const paraSiteEstatico: NextConfig = {
-  output: "export",
-  basePath: process.env.NEXT_PUBLIC_CAMINHO_BASE,
-  trailingSlash: true,
-  images: { unoptimized: true },
-};
-
-const paraServidor: NextConfig = {
+const nextConfig: NextConfig = {
   async headers() {
     return [
       {
@@ -27,10 +14,8 @@ const paraServidor: NextConfig = {
       },
     ];
   },
-};
-
-const nextConfig: NextConfig = {
-  ...(estatico ? paraSiteEstatico : paraServidor),
+  // as fotos já são webp pequenas: servir direto não gasta a cota de otimização do plano
+  images: { unoptimized: true },
   // three e model-viewer precisam compartilhar uma única cópia do three
   transpilePackages: ["@google/model-viewer"],
   turbopack: {

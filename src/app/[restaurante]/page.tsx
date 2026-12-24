@@ -7,7 +7,7 @@ import { Categorias } from "@/componentes/categorias";
 import { ItemDoCardapio } from "@/componentes/item-do-cardapio";
 import { NumeroDaMesa } from "@/componentes/numero-da-mesa";
 import { buscarRestaurante, pratosDe } from "@/lib/cardapio";
-import { arquivos, CAMINHO_BASE } from "@/lib/formato";
+import { arquivos } from "@/lib/formato";
 import { Logo } from "@/marca/logo";
 import { Onda } from "@/marca/onda";
 
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[restaurante]">):
   return {
     title: `Cardápio ${restaurante.nome}`,
     description: `Veja os pratos do ${restaurante.nome} no tamanho real, na sua mesa, antes de pedir.`,
-    openGraph: { images: [{ url: `${CAMINHO_BASE}/marca/${restaurante.slug}-compartilhar.jpg`, width: 1200, height: 630 }] },
+    openGraph: { images: [{ url: `/marca/${restaurante.slug}-compartilhar.jpg`, width: 1200, height: 630 }] },
   };
 }
 

@@ -12,7 +12,7 @@ export default async function PaginaDoPedido({ params }: PageProps<"/[restaurant
   return (
     <main>
       <Topo restaurante={restaurante.slug} cor="mar" />
-      <PedidoDaMesa restaurante={restaurante.slug} whatsapp={restaurante.whatsapp} pratos={pratosDe(restaurante)} />
+      <PedidoDaMesa restaurante={restaurante.slug} whatsapp={restaurante.whatsapp} mesas={restaurante.mesas} pratos={pratosDe(restaurante)} />
     </main>
   );
 }

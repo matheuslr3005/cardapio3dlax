@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { interpretarEnviados } from "@/lib/enviados";
 import { interpretar, linkDoWhatsapp, mensagemDoPedido, totalDe, VAZIO } from "@/lib/pedido";
 
 describe("pedido", () => {
@@ -23,5 +24,17 @@ describe("pedido", () => {
       observacao: "",
       mesa: null,
     });
+  });
+});
+
+describe("pedidos já enviados por este celular", () => {
+  const agora = 100 * 3_600_000;
+
+  it("esquece os antigos e ignora armazenamento adulterado", () => {
+    const recente = { id: "a", em: agora - 3_600_000 };
+    expect(interpretarEnviados(JSON.stringify([recente, { id: "b", em: 0 }, { id: 3, em: agora }, null]), agora)).toEqual([recente]);
+    expect(interpretarEnviados("{nem json", agora)).toEqual([]);
+    expect(interpretarEnviados('{"a":1}', agora)).toEqual([]);
+    expect(interpretarEnviados(null, agora)).toEqual([]);
   });
 });

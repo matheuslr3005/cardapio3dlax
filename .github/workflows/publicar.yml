@@ -1,5 +1,7 @@
-name: Publicar no GitHub Pages
+name: Testes e endereço antigo
 
+# O site é publicado pela Vercel a cada push. Aqui ficam os testes e a página
+# do GitHub Pages que leva o endereço antigo para o novo.
 on:
   push:
     branches: [claude/compassionate-johnson-ev17zv, main]
@@ -15,11 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publicar:
+  testes:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -28,14 +27,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
-        env:
-          SITE_ESTATICO: "1"
-          NEXT_PUBLIC_CAMINHO_BASE: /${{ github.event.repository.name }}
-          ENDERECO_DO_SITE: https://${{ github.repository_owner }}.github.io
+      - run: npm run tipos
+      - run: npm run lint
+
+  endereco-antigo:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: cp redirecionar/index.html redirecionar/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: out
+          path: redirecionar
       - id: deploy
         uses: actions/deploy-pages@v4

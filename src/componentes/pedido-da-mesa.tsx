@@ -1,26 +1,73 @@
 "use client";
 
-import { WhatsappLogoIcon } from "@phosphor-icons/react";
+import { CookingPotIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type { PratoDoCardapio } from "@/lib/cardapio";
+import { chamar } from "@/lib/chamar";
+import { guardarEnviado, useEnviados } from "@/lib/enviados";
+import type { PedidoEnviado } from "@/lib/estados";
 import { arquivos, formatarPreco } from "@/lib/formato";
 import { linkDoWhatsapp, mensagemDoPedido, totalDe, usePedido } from "@/lib/pedido";
 import { Onda } from "@/marca/onda";
+import { Andamento } from "./andamento";
 import { MesaCompleta } from "./mesa-completa";
 import { Quantidade } from "./quantidade";
 
-type Props = { restaurante: string; whatsapp: string | null; pratos: PratoDoCardapio[] };
+type Props = { restaurante: string; whatsapp: string | null; mesas: number; pratos: PratoDoCardapio[] };
 
 const botaoPrincipal =
   "flex h-14 w-full items-center justify-center gap-3 rounded-full bg-acao px-6 text-lg font-bold text-sobre-acao transition active:scale-[0.98]";
 
-export function PedidoDaMesa({ restaurante, whatsapp, pratos }: Props) {
-  const { quantidades, observacao, mesa, anotar, limpar } = usePedido(restaurante);
+const botaoSecundario =
+  "flex h-12 w-full items-center justify-center gap-3 rounded-full px-6 font-bold ring-2 ring-current transition ring-inset active:scale-[0.98]";
+
+export function PedidoDaMesa({ restaurante, whatsapp, mesas, pratos }: Props) {
+  const { quantidades, observacao, mesa, anotar, sentar, limpar } = usePedido(restaurante);
   const telaDoGarcom = useRef<HTMLDialogElement>(null);
   const linhas = pratos.filter((p) => quantidades[p.slug]).map((p) => ({ ...p, quantidade: quantidades[p.slug] }));
   const total = formatarPreco(totalDe(linhas));
+  const enviados = useEnviados(restaurante);
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+  const tentativa = useRef({ conteudo: "", id: "" });
+
+  const enviar = async () => {
+    const conteudo = { mesa: Number(mesa), observacao, itens: linhas.map(({ slug, quantidade }) => ({ slug, quantidade })) };
+    // Se a resposta se perder no wi-fi e a pessoa tocar de novo, o mesmo id evita o pedido em dobro.
+    const texto = JSON.stringify(conteudo);
+    if (tentativa.current.conteudo !== texto) tentativa.current = { conteudo: texto, id: crypto.randomUUID() };
+    setEnviando(true);
+    setErro(null);
+    try {
+      const { id } = await chamar<PedidoEnviado>(`/api/${restaurante}/pedidos`, "POST", { id: tentativa.current.id, ...conteudo });
+      guardarEnviado(restaurante, id);
+      tentativa.current = { conteudo: "", id: "" };
+      limpar();
+      window.scrollTo({ top: 0 });
+    } catch (falha) {
+      setErro((falha as Error).message);
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  if (linhas.length === 0 && enviados.length > 0) {
+    return (
+      <div data-cor="mar" className="min-h-[calc(100dvh-4.25rem)] px-5 pt-6 pb-16 sm:px-10">
+        <div className="mx-auto flex max-w-lg flex-col gap-8">
+          <h1 className="font-letreiro text-4xl leading-tight">{mesa ? `Pedidos da mesa ${mesa}` : "Seus pedidos"}</h1>
+          {enviados.map((p) => (
+            <Andamento key={p.id} pedido={p} />
+          ))}
+          <Link href={`/${restaurante}`} className="flex h-14 items-center justify-center rounded-full bg-acao px-8 text-lg font-bold text-sobre-acao">
+            Pedir mais alguma coisa
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (linhas.length === 0) {
     return (
@@ -75,19 +122,45 @@ export function PedidoDaMesa({ restaurante, whatsapp, pratos }: Props) {
           <span>Total</span>
           {total}
         </p>
+        <label className="flex items-center justify-between gap-4 font-semibold">
+            Sua mesa
+            <select
+              value={mesa ?? ""}
+              onChange={(e) => sentar(e.target.value)}
+              className="h-12 rounded-full bg-white px-5 font-bold ring-2 ring-mar ring-inset"
+            >
+              <option value="" disabled>
+                Escolher
+              </option>
+              {Array.from({ length: mesas }, (_, i) => (
+                <option key={i} value={i + 1}>
+                  Mesa {i + 1}
+                </option>
+              ))}
+            </select>
+          </label>
         <div className="flex flex-col gap-2">
+          <button type="button" onClick={enviar} disabled={!mesa || enviando} className={`${botaoPrincipal} disabled:opacity-50`}>
+            <CookingPotIcon size={26} weight="bold" aria-hidden />
+            {enviando ? "Enviando..." : "Enviar para a cozinha"}
+          </button>
+          {erro && (
+            <p role="alert" className="rounded-louca bg-noite p-4 leading-snug font-semibold text-espuma">
+              {erro}
+            </p>
+          )}
           {whatsapp ? (
             <a
               href={linkDoWhatsapp(whatsapp, mensagemDoPedido({ mesa, linhas, observacao, total }))}
               target="_blank"
               rel="noreferrer"
-              className={botaoPrincipal}
+              className={botaoSecundario}
             >
               <WhatsappLogoIcon size={24} weight="bold" aria-hidden />
               Enviar pelo WhatsApp
             </a>
           ) : (
-            <button type="button" onClick={() => telaDoGarcom.current?.showModal()} className={botaoPrincipal}>
+            <button type="button" onClick={() => telaDoGarcom.current?.showModal()} className={botaoSecundario}>
               Mostrar ao garçom
             </button>
           )}
@@ -95,6 +168,14 @@ export function PedidoDaMesa({ restaurante, whatsapp, pratos }: Props) {
             Limpar pedido
           </button>
         </div>
+        {enviados.length > 0 && (
+          <div className="flex flex-col gap-6 border-t-2 border-tinta pt-6">
+            <h2 className="font-letreiro text-2xl">Já enviados</h2>
+            {enviados.map((p) => (
+              <Andamento key={p.id} pedido={p} />
+            ))}
+          </div>
+        )}
       </section>
 
       <dialog
