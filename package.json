@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource/shrikhand": "^5.3.1",
     "@google/model-viewer": "^4.4.0",
     "@phosphor-icons/react": "^2.1.10",
     "next": "16.5.3",

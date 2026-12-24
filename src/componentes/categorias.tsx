@@ -21,14 +21,14 @@ export function Categorias({ itens }: { itens: { id: string; nome: string }[] })
   }, [itens]);
 
   return (
-    <nav aria-label="Categorias" className="sticky top-0 z-20 -mx-5 overflow-x-auto bg-mesa/95 px-5 py-3 [scrollbar-width:none]">
-      <ul className="flex gap-2">
+    <nav aria-label="Categorias" className="sticky top-3 z-20 mx-auto w-fit max-w-[calc(100%-1.5rem)] overflow-x-auto rounded-full bg-noite p-1 shadow-[0_8px_24px_rgb(11_26_82/0.3)] [scrollbar-width:none]">
+      <ul className="flex">
         {itens.map(({ id, nome }) => (
           <li key={id}>
             <a
               href={`#${id}`}
               aria-current={ativa === id ? "true" : undefined}
-              className="flex h-11 items-center rounded-full px-4 font-semibold whitespace-nowrap text-tinta-suave transition-colors aria-[current]:bg-tinta aria-[current]:text-mesa"
+              className="flex h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-semibold whitespace-nowrap text-espuma transition-colors aria-[current]:bg-sol aria-[current]:text-noite sm:px-5 sm:text-base"
             >
               {nome}
             </a>

@@ -35,7 +35,7 @@ export function VisorDoPrato({ slug, nome, medida }: Props) {
         ar-scale="fixed"
         ar-placement="floor"
         camera-controls
-        camera-orbit="0deg 52deg 92%"
+        camera-orbit="0deg 52deg 106%"
         min-camera-orbit="auto 0deg auto"
         max-camera-orbit="auto 86deg auto"
         touch-action="pan-y"
@@ -45,7 +45,7 @@ export function VisorDoPrato({ slug, nome, medida }: Props) {
         tone-mapping="neutral"
         interaction-prompt="none"
         loading="eager"
-        className="block h-[min(48dvh,28rem)] w-full lg:h-[62dvh]"
+        className="-mx-5 block h-[min(46dvh,28rem)] w-[calc(100%+2.5rem)] lg:mx-0 lg:w-full lg:h-[52dvh]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- fica dentro do slot do web component */}
         <img slot="poster" src={capa} alt="" className="prato-sombra mx-auto h-full w-[82%] object-contain" />
@@ -73,7 +73,7 @@ export function VisorDoPrato({ slug, nome, medida }: Props) {
             type="button"
             aria-pressed={comparar === id}
             onClick={() => setComparar(comparar === id ? null : id)}
-            className="h-11 rounded-full px-3.5 text-sm font-semibold ring-1 ring-linha transition ring-inset active:scale-[0.98] aria-pressed:bg-tinta aria-pressed:text-mesa"
+            className="h-11 rounded-full px-3.5 text-sm font-semibold ring-2 ring-current/30 transition ring-inset active:scale-[0.98] aria-pressed:bg-tinta aria-pressed:text-fundo"
           >
             {rotulo}
           </button>

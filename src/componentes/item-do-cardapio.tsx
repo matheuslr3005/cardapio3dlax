@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PratoDoCardapio } from "@/lib/cardapio";
-import { arquivos, formatarCm, formatarPreco } from "@/lib/formato";
+import { arquivos, formatarPreco } from "@/lib/formato";
 import { Quantidade } from "./quantidade";
 
 /** Acima desta largura o prato ocupa a linha toda no celular e o texto vai para baixo. */
@@ -21,17 +21,13 @@ export function ItemDoCardapio({ restaurante, prato, prioridade }: { restaurante
           alt=""
           width={Math.round(larguraCm * f)}
           height={Math.round(profundidadeCm * f)}
-          sizes={`(min-width: 40rem) ${Math.round(larguraCm * 8.4)}px, ${Math.round((larguraCm / 37) * 100)}vw`}
+          sizes={`(min-width: 40rem) ${Math.round(larguraCm * 8.6)}px, ${Math.round((larguraCm / 37) * 100)}vw`}
           preload={prioridade}
           className="prato-sombra h-auto w-full transition-transform duration-500 ease-out group-hover:rotate-6"
         />
-        <p className="cota mt-4 h-3">
-          <span className="sr-only">Largura real: </span>
-          {formatarCm(larguraCm)}
-        </p>
       </div>
       <div className="flex min-w-0 flex-1 flex-col sm:w-full sm:flex-none">
-        <h3 className="text-xl leading-tight font-bold tracking-tight text-balance">
+        <h3 className="text-[1.375rem] leading-tight font-bold tracking-tight text-balance">
           <Link href={`/${restaurante}/${prato.slug}`} className="after:absolute after:inset-0">
             {prato.nome}
           </Link>
@@ -39,7 +35,7 @@ export function ItemDoCardapio({ restaurante, prato, prioridade }: { restaurante
         <p className={`mt-1 leading-snug text-tinta-suave ${pequeno ? "line-clamp-3" : "line-clamp-2"} sm:line-clamp-2`}>{prato.descricao}</p>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <p>
-            <span className="text-lg font-semibold">{formatarPreco(prato.preco)}</span>
+            <span className="text-xl font-bold">{formatarPreco(prato.preco)}</span>
             <span className="block text-sm text-tinta-suave">Serve {prato.serve}</span>
           </p>
           <div className="relative z-10">

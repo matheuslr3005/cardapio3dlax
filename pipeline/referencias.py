@@ -15,6 +15,10 @@ SAIDA = Path(__file__).parent.parent / "public" / "referencias"
 CM = 0.01
 
 
+# laranja da marca (#ff6a3d) em RGB linear: contrasta com os três fundos do cardápio
+BRASA = (1.0, 0.144, 0.047)
+
+
 def material(nome, cor, metal, rugosidade):
     m = bpy.data.materials.new(nome)
     m.use_nodes = True
@@ -60,7 +64,7 @@ def lata():
             f.smooth = True
             f.material_index = 1 if perfil[k][2] == 1 and perfil[k + 1][2] == 1 else 0
     return [novo_objeto("lata", bm, [material("aluminio", (0.80, 0.82, 0.84), 1, 0.3),
-                                      material("rotulo", (0.02, 0.09, 0.55), 0.35, 0.35)])]
+                                      material("rotulo", BRASA, 0.35, 0.35)])]
 
 
 def cartao():
@@ -75,7 +79,7 @@ def cartao():
     face = bm.faces.new([bm.verts.new((x, y, 0)) for x, y in contorno])
     topo = bmesh.ops.extrude_face_region(bm, geom=[face])
     bmesh.ops.translate(bm, verts=[v for v in topo["geom"] if isinstance(v, bmesh.types.BMVert)], vec=(0, 0, e))
-    corpo = novo_objeto("cartao", bm, [material("cartao", (0.02, 0.09, 0.55), 0, 0.4)])
+    corpo = novo_objeto("cartao", bm, [material("cartao", BRASA, 0, 0.4)])
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((-2.4 * CM, 0.35 * CM, e)) @ Matrix.Diagonal((1.2 * CM, 0.95 * CM, 0.01 * CM, 1)))
     return [corpo, novo_objeto("chip", bm, [material("chip", (0.83, 0.66, 0.32), 1, 0.35)])]

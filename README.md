@@ -4,7 +4,7 @@ Cardápio digital em que o cliente aponta o celular para a mesa e vê o prato **
 
 | Rota | O que faz |
 | --- | --- |
-| `/casa-marola?mesa=7` | Cardápio. As fotos ficam em escala entre si, com a largura em centímetros |
+| `/casa-marola?mesa=7` | Cardápio. As fotos ficam em escala entre si |
 | `/casa-marola/<prato>` | Prato em 3D, comparação com talheres, lata ou cartão, e projeção na mesa |
 | `/casa-marola/pedido` | Pedido e projeção de todos os pratos juntos na mesa |
 | `/casa-marola/qr` | Cartões com QR code de cada mesa, prontos para imprimir |
@@ -18,6 +18,15 @@ npm run dev
 ```
 
 A realidade aumentada só abre em **https** e em um **celular**: iPhone pelo Safari (AR Quick Look), Android pelo Chrome (WebXR ou Scene Viewer). No computador, a página do prato mostra um QR code para continuar no celular.
+
+## Identidade visual
+
+- **Cores** (`src/app/globals.css`): espuma, mar, sol e brasa. Cada categoria do cardápio escolhe seu fundo com `cor` no JSON do restaurante.
+- **Logo** (`src/marca/logo.tsx`): gerado em vetor por `marca/gerar-logo.py`. Os SVG prontos para usar em cartaz, avental ou rede social estão em `public/marca/`.
+- **Letra**: Shrikhand nos títulos, Schibsted Grotesk no resto. As duas são livres para uso comercial (licença OFL).
+- **Imagem do link** no WhatsApp: `marca/compartilhar.html`.
+
+O cliente não vê medidas em centímetros. Elas continuam em `src/data/medidas.json` porque é delas que saem a escala das fotos e a do AR.
 
 ## Publicar
 

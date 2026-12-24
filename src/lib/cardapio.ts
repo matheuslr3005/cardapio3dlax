@@ -11,6 +11,9 @@ const Prato = z.object({
   contem: z.array(z.string()),
 });
 
+/** Cores de fundo da marca, definidas em globals.css */
+const Cor = z.enum(["espuma", "mar", "sol"]);
+
 const Restaurante = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   nome: z.string().min(1),
@@ -20,7 +23,9 @@ const Restaurante = z.object({
   /** Só dígitos, com DDI e DDD (ex.: 5511999998888). null = o cliente mostra o pedido ao garçom */
   whatsapp: z.string().regex(/^\d{12,13}$/).nullable(),
   mesas: z.number().int().positive(),
-  categorias: z.array(z.object({ id: z.string(), nome: z.string(), pratos: z.array(Prato).min(1) })).min(1),
+  /** slug do prato que aparece na abertura do cardápio */
+  pratoDaCapa: z.string(),
+  categorias: z.array(z.object({ id: z.string(), nome: z.string(), cor: Cor, pratos: z.array(Prato).min(1) })).min(1),
 });
 
 const Medidas = z.record(
@@ -28,10 +33,11 @@ const Medidas = z.record(
   z.object({ larguraCm: z.number(), profundidadeCm: z.number(), alturaCm: z.number(), triangulos: z.number() }),
 );
 
+export type CorDaMarca = z.infer<typeof Cor>;
 export type Medida = { larguraCm: number; profundidadeCm: number; alturaCm: number };
 export type PratoDoCardapio = z.infer<typeof Prato> & { medida: Medida };
 export type RestauranteDoCardapio = Omit<z.infer<typeof Restaurante>, "categorias"> & {
-  categorias: { id: string; nome: string; pratos: PratoDoCardapio[] }[];
+  categorias: { id: string; nome: string; cor: CorDaMarca; pratos: PratoDoCardapio[] }[];
 };
 
 const medidas = Medidas.parse(medidasJson);

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource/shrikhand/latin-400.css";
 import "./globals.css";
 
 const endereco = process.env.ENDERECO_DO_SITE ?? "http://localhost:3000";
@@ -12,10 +13,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e3e9ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#101a27" },
-  ],
+  themeColor: "#0f2fb0",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

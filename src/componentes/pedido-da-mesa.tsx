@@ -7,13 +7,14 @@ import { useRef } from "react";
 import type { PratoDoCardapio } from "@/lib/cardapio";
 import { arquivos, formatarPreco } from "@/lib/formato";
 import { linkDoWhatsapp, mensagemDoPedido, totalDe, usePedido } from "@/lib/pedido";
+import { Onda } from "@/marca/onda";
 import { MesaCompleta } from "./mesa-completa";
 import { Quantidade } from "./quantidade";
 
 type Props = { restaurante: string; whatsapp: string | null; pratos: PratoDoCardapio[] };
 
 const botaoPrincipal =
-  "flex h-14 w-full items-center justify-center gap-3 rounded-full bg-tinta px-6 text-lg font-bold text-mesa transition active:scale-[0.98]";
+  "flex h-14 w-full items-center justify-center gap-3 rounded-full bg-acao px-6 text-lg font-bold text-sobre-acao transition active:scale-[0.98]";
 
 export function PedidoDaMesa({ restaurante, whatsapp, pratos }: Props) {
   const { quantidades, observacao, mesa, anotar, limpar } = usePedido(restaurante);
@@ -23,12 +24,12 @@ export function PedidoDaMesa({ restaurante, whatsapp, pratos }: Props) {
 
   if (linhas.length === 0) {
     return (
-      <div className="flex max-w-md flex-col items-start gap-4 py-16">
-        <h1 className="text-3xl font-bold tracking-tight">Seu pedido está vazio</h1>
-        <p className="text-lg leading-snug text-tinta-suave">
+      <div data-cor="mar" className="flex min-h-[calc(100dvh-4.25rem)] flex-col items-start gap-4 px-5 pt-14 sm:px-10">
+        <h1 className="font-letreiro text-4xl leading-tight">Seu pedido está vazio</h1>
+        <p className="max-w-[42ch] text-lg leading-snug text-tinta-suave">
           Adicione pratos pelo cardápio. Depois você pode ver todos eles juntos na mesa, no tamanho real.
         </p>
-        <Link href={`/${restaurante}`} className="mt-2 flex h-14 items-center rounded-full bg-cobalto px-8 font-bold text-sobre-cobalto">
+        <Link href={`/${restaurante}`} className="mt-2 flex h-14 items-center rounded-full bg-acao px-8 font-bold text-sobre-acao">
           Ver o cardápio
         </Link>
       </div>
@@ -36,11 +37,16 @@ export function PedidoDaMesa({ restaurante, whatsapp, pratos }: Props) {
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
-      <MesaCompleta itens={linhas} />
+    <div className="lg:grid lg:min-h-[calc(100dvh-4.25rem)] lg:grid-cols-[1.35fr_1fr]">
+      <div data-cor="mar">
+        <div className="px-5 pt-2 pb-8 lg:px-10">
+          <MesaCompleta itens={linhas} />
+        </div>
+        <Onda para="espuma" className="lg:hidden" />
+      </div>
 
-      <section aria-labelledby="titulo-pedido" className="flex flex-col gap-6">
-        <h1 id="titulo-pedido" className="text-3xl font-bold tracking-tight">
+      <section aria-labelledby="titulo-pedido" data-cor="espuma" className="flex flex-col gap-6 px-5 pt-6 pb-16 lg:px-10">
+        <h1 id="titulo-pedido" className="font-letreiro text-3xl leading-tight sm:text-4xl">
           {mesa ? `Pedido da mesa ${mesa}` : "Seu pedido"}
         </h1>
         <ul className="flex flex-col gap-5">
@@ -62,10 +68,10 @@ export function PedidoDaMesa({ restaurante, whatsapp, pratos }: Props) {
             onChange={(e) => anotar(e.target.value)}
             maxLength={300}
             rows={2}
-            className="rounded-louca bg-louca p-4 font-normal ring-1 ring-tinta-suave ring-inset"
+            className="rounded-louca bg-white p-4 font-normal ring-2 ring-mar ring-inset"
           />
         </label>
-        <p className="flex items-baseline justify-between border-t border-linha pt-4 text-xl font-bold">
+        <p className="flex items-baseline justify-between border-t-2 border-tinta pt-4 text-2xl font-bold">
           <span>Total</span>
           {total}
         </p>
@@ -94,10 +100,11 @@ export function PedidoDaMesa({ restaurante, whatsapp, pratos }: Props) {
       <dialog
         ref={telaDoGarcom}
         aria-labelledby="titulo-garcom"
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-louca text-tinta"
+        data-cor="sol"
+        className="m-0 h-dvh max-h-none w-screen max-w-none"
       >
         <div className="mx-auto flex min-h-full max-w-lg flex-col gap-6 p-6">
-          <h2 id="titulo-garcom" className="text-4xl font-bold tracking-tight">
+          <h2 id="titulo-garcom" className="font-letreiro text-5xl">
             {mesa ? `Mesa ${mesa}` : "Pedido"}
           </h2>
           <ul className="flex flex-col gap-4 text-2xl leading-tight">

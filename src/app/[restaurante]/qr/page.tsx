@@ -10,7 +10,7 @@ export default async function PaginaDosQrCodes({ params }: PageProps<"/[restaura
   if (!restaurante) notFound();
   return (
     <main className="mx-auto max-w-5xl px-5 py-10 print:p-0">
-      <CartoesDeMesa slug={restaurante.slug} nome={restaurante.nome} mesas={restaurante.mesas} />
+      <CartoesDeMesa slug={restaurante.slug} mesas={restaurante.mesas} />
     </main>
   );
 }

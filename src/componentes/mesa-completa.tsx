@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { arrumarMesa } from "@/lib/arrumar-mesa";
 import type { Medida } from "@/lib/cardapio";
-import { arquivos, formatarCm } from "@/lib/formato";
+import { arquivos } from "@/lib/formato";
 import { AcaoAR } from "./acao-ar";
 import { useAR } from "./use-ar";
 
@@ -15,18 +15,18 @@ type Item = { slug: string; nome: string; medida: Medida; quantidade: number };
 export function MesaCompleta({ itens }: { itens: Item[] }) {
   const { visor, suporte, erro, projetar } = useAR();
   const unidades = useMemo(() => itens.flatMap((i) => Array.from({ length: i.quantidade }, () => i)), [itens]);
-  const { colocados, larguraCm, profundidadeCm } = useMemo(() => arrumarMesa(unidades.slice(0, MAXIMO_NA_MESA)), [unidades]);
+  const { colocados } = useMemo(() => arrumarMesa(unidades.slice(0, MAXIMO_NA_MESA)), [unidades]);
   const [principal, ...demais] = colocados;
   const deFora = unidades.length - colocados.length;
 
   return (
     <section aria-labelledby="titulo-mesa" className="flex flex-col gap-5">
       <div>
-        <h2 id="titulo-mesa" className="text-2xl font-bold tracking-tight">
+        <h2 id="titulo-mesa" className="font-letreiro text-3xl leading-tight sm:text-4xl">
           Tudo junto na mesa
         </h2>
         <p className="mt-1 max-w-[52ch] leading-snug text-tinta-suave">
-          {unidades.length === 1 ? "O prato ocupa" : "Lado a lado, os pratos ocupam"} {formatarCm(larguraCm)} por {formatarCm(profundidadeCm)}.
+          Veja como o pedido fica na sua mesa, no tamanho de verdade.
           {deFora > 0 && ` A visualização mostra os ${MAXIMO_NA_MESA} maiores; ${deFora === 1 ? "1 ficou" : `${deFora} ficaram`} de fora.`}
         </p>
       </div>
@@ -40,7 +40,7 @@ export function MesaCompleta({ itens }: { itens: Item[] }) {
         ar-scale="fixed"
         ar-placement="floor"
         camera-controls
-        camera-orbit="0deg 42deg 92%"
+        camera-orbit="0deg 42deg 104%"
         min-camera-orbit="auto 0deg auto"
         max-camera-orbit="auto 86deg auto"
         touch-action="pan-y"
@@ -50,7 +50,7 @@ export function MesaCompleta({ itens }: { itens: Item[] }) {
         tone-mapping="neutral"
         interaction-prompt="none"
         loading="eager"
-        className="block h-[min(44dvh,26rem)] w-full lg:h-[60dvh]"
+        className="-mx-5 block h-[min(44dvh,26rem)] w-[calc(100%+2.5rem)] lg:mx-0 lg:w-full lg:h-[60dvh]"
       >
         <span slot="ar-button" />
         {demais.map((c, i) => (

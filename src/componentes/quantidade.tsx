@@ -15,7 +15,7 @@ export function Quantidade({ restaurante, slug, nome }: { restaurante: string; s
         type="button"
         onClick={() => definir(slug, 1)}
         aria-label={`Adicionar ${nome} ao pedido`}
-        className="flex h-11 items-center gap-2 rounded-full bg-louca px-5 font-semibold text-cobalto ring-2 ring-cobalto transition ring-inset active:scale-[0.98]"
+        className="flex h-11 items-center gap-2 rounded-full px-5 font-semibold whitespace-nowrap ring-2 ring-current transition ring-inset active:scale-[0.98]"
       >
         <PlusIcon size={18} weight="bold" aria-hidden />
         Adicionar
@@ -24,7 +24,7 @@ export function Quantidade({ restaurante, slug, nome }: { restaurante: string; s
   }
 
   return (
-    <div className="flex h-11 items-center rounded-full bg-cobalto text-sobre-cobalto">
+    <div className="flex h-11 items-center rounded-full bg-acao text-sobre-acao">
       <button type="button" className={botao} onClick={() => definir(slug, quantidade - 1)} aria-label={`Tirar um ${nome}`}>
         <MinusIcon size={18} weight="bold" aria-hidden />
       </button>

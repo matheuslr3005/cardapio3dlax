@@ -19,7 +19,7 @@ export default async function PaginaDeCreditos({ params }: PageProps<"/[restaura
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-10">
-      <h1 className="text-3xl font-bold tracking-tight">Créditos dos modelos 3D</h1>
+      <h1 className="font-letreiro text-4xl leading-tight">Créditos dos modelos 3D</h1>
       <p className="mt-3 max-w-[60ch] leading-relaxed text-tinta-suave">
         Modelos de outros autores, redimensionados, simplificados e recortados para este cardápio. As licenças são{" "}
         <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" className="underline underline-offset-4">

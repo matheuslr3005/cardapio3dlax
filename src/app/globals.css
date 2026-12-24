@@ -1,57 +1,103 @@
 @import "tailwindcss";
 
-/* Louça esmaltada: superfície clara e fria, borda cobalto. O azul é só para ações e cotas. */
+/*
+ * Identidade da Casa Marola: espuma, mar, sol e brasa.
+ * Cada área da página escolhe um fundo com data-cor; --acao é a cor dos botões principais em cada fundo.
+ */
 :root {
-  color-scheme: light dark;
-  --mesa: #e3e9ec;
-  --louca: #f6f9fa;
-  --tinta: #0e1a2b;
-  --tinta-suave: #475569;
-  --linha: #c3ced5;
-  --cobalto: #1a3fc4;
-  --sobre-cobalto: #f6f9fa;
-  --sombra: 14 26 43;
+  --espuma: #e9f5f8;
+  --mar: #0f2fb0;
+  --sol: #ffc93c;
+  --brasa: #ff6a3d;
+  --noite: #0b1a52;
+
+  --fundo: var(--espuma);
+  --tinta: var(--noite);
+  --tinta-suave: #3d4c86;
+  --acao: var(--brasa);
+  --sobre-acao: var(--noite);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --mesa: #101a27;
-    --louca: #1a2736;
-    --tinta: #e9eff3;
-    --tinta-suave: #a5b4c3;
-    --linha: #33455a;
-    --cobalto: #9db4ff;
-    --sobre-cobalto: #0e1a2b;
-    --sombra: 0 0 0;
-  }
+[data-cor] {
+  background: var(--fundo);
+  color: var(--tinta);
+}
+
+[data-cor="espuma"] {
+  --fundo: var(--espuma);
+  --tinta: var(--noite);
+  --tinta-suave: #3d4c86;
+  --acao: var(--brasa);
+  --sobre-acao: var(--noite);
+}
+
+[data-cor="mar"] {
+  --fundo: var(--mar);
+  --tinta: #f3fafc;
+  --tinta-suave: #c6d5fb;
+  --acao: var(--brasa);
+  --sobre-acao: var(--noite);
+}
+
+[data-cor="sol"] {
+  --fundo: var(--sol);
+  --tinta: var(--noite);
+  --tinta-suave: #41407a;
+  /* brasa some em cima do sol: aqui a ação é azul */
+  --acao: var(--mar);
+  --sobre-acao: #f3fafc;
 }
 
 @theme inline {
-  --color-mesa: var(--mesa);
-  --color-louca: var(--louca);
+  --color-fundo: var(--fundo);
   --color-tinta: var(--tinta);
   --color-tinta-suave: var(--tinta-suave);
-  --color-linha: var(--linha);
-  --color-cobalto: var(--cobalto);
-  --color-sobre-cobalto: var(--sobre-cobalto);
+  --color-acao: var(--acao);
+  --color-sobre-acao: var(--sobre-acao);
+  --color-espuma: var(--espuma);
+  --color-mar: var(--mar);
+  --color-sol: var(--sol);
+  --color-brasa: var(--brasa);
+  --color-noite: var(--noite);
   --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
-  --radius-louca: 1.25rem;
+  --font-letreiro: "Shrikhand", "Schibsted Grotesk Variable", serif;
+  --radius-louca: 1.5rem;
+  --animate-boiar: boiar 5s ease-in-out infinite;
+  --animate-correnteza: correnteza 9s linear infinite;
+  --animate-correnteza-lenta: correnteza 15s linear infinite reverse;
+}
+
+/* A marola: tudo que se mexe na página se mexe como quem está na água. */
+@keyframes boiar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.5%) rotate(1.5deg);
+  }
+}
+
+@keyframes correnteza {
+  to {
+    transform: translateX(-120px);
+  }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
-  background: var(--mesa);
+  background: var(--espuma);
   color: var(--tinta);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
-  outline: 3px solid var(--cobalto);
+  outline: 3px solid currentColor;
   outline-offset: 3px;
 }
 
@@ -62,40 +108,18 @@ body {
 
 @media (min-width: 40rem) {
   .em-escala {
-    --cm: 8.4px;
+    --cm: 8.6px;
   }
 }
 
 .prato-sombra {
-  filter: drop-shadow(0 2px 2px rgb(var(--sombra) / 0.28)) drop-shadow(0 12px 14px rgb(var(--sombra) / 0.22));
-}
-
-/* Cota de desenho técnico: |---- 27 cm ----| */
-.cota {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-inline: 1.5px solid var(--cobalto);
-  color: var(--cobalto);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.cota::before,
-.cota::after {
-  content: "";
-  height: 1.5px;
-  flex: 1;
-  background: var(--cobalto);
+  filter: drop-shadow(0 3px 2px rgb(8 16 54 / 0.3)) drop-shadow(0 16px 16px rgb(8 16 54 / 0.28));
 }
 
 model-viewer {
   --poster-color: transparent;
-  --progress-bar-color: var(--cobalto);
-  --progress-bar-height: 3px;
+  --progress-bar-color: var(--brasa);
+  --progress-bar-height: 4px;
   background: transparent;
 }
 
@@ -108,7 +132,7 @@ model-viewer {
   ::before,
   ::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    animation: none !important;
   }
 }
 

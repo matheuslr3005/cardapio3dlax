@@ -15,7 +15,7 @@ export function BarraDoPedido({ restaurante, precos }: { restaurante: string; pr
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <Link
         href={`/${restaurante}/pedido`}
-        className="pointer-events-auto mx-auto flex h-14 max-w-md items-center justify-between gap-3 rounded-full bg-cobalto px-5 font-semibold whitespace-nowrap text-sobre-cobalto shadow-[0_10px_30px_rgb(var(--sombra)/0.35)] transition active:scale-[0.98]"
+        className="pointer-events-auto mx-auto flex h-14 max-w-md items-center justify-between gap-3 rounded-full bg-brasa px-5 font-bold whitespace-nowrap text-noite shadow-[0_10px_30px_rgb(11_26_82/0.4)] transition active:scale-[0.98]"
       >
         <span>
           Ver pedido ({itens} {itens === 1 ? "item" : "itens"})
